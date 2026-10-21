@@ -52,13 +52,25 @@ class GeminiAPIProvider(ProviderBase):
         )
         self.model = model
 
-    async def process(self, image_path: Path, xmp_path: Optional[Path] = None) -> LightroomSettings:
+    async def process(
+        self,
+        image_path: Path,
+        xmp_path: Optional[Path] = None,
+        intent: Optional[str] = None,
+        exif: Optional[dict] = None
+    ) -> LightroomSettings:
         prompt = (
             "You are an expert professional photographer and color grader. "
             "Analyze the provided image and suggest Adobe Lightroom develop settings to "
             "make it look stunning, perfectly exposed, and beautifully color-graded. "
             "Output your highly tuned settings in JSON format.\n"
         )
+
+        if intent:
+            prompt += f"\nCreative Style / Intent: {intent}. Tailor develop settings (exposure, contrast, tone, color temperature, vibrance, tint) specifically to achieve this aesthetic.\n"
+
+        if exif:
+            prompt += f"\nCamera & Exposure EXIF metadata: {exif}. Consider this capture context when calculating adjustments.\n"
         
         if xmp_path and xmp_path.exists():
             xmp_content = xmp_path.read_text(encoding="utf-8")
