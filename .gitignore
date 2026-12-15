@@ -187,3 +187,6 @@ GEMINI.md
 .claude/
 .codex/
 .cursor/
+
+# Editor workspace files at the repo root stay local
+/*.code-workspace
