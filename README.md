@@ -1,4 +1,6 @@
-# Lightroom Gemini
+<img src="assets/icon-256.png" width="96" height="96" alt="Lightroom Settings icon">
+
+# Lightroom Settings
 
 An AI-powered tool for evaluating, scoring, and culling photos in Lightroom.
 
